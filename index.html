@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>shaanott – Your OTT Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sell your own OTT-style subscriptions and digital content." />
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: #0b1020;
+      --accent: #6366f1;
+      --accent-soft: #4f46e5;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --card: #111827;
+      --border: #1f2933;
+      --danger: #ef4444;
+      --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.65);
+      --radius-xl: 18px;
+      --radius-2xl: 24px;
+      --transition-fast: 0.2s ease-out;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #050816 40%, #020617 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 3rem;
+    }
+
+    /* NAVBAR */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(135deg, rgba(15,23,42,0.9), rgba(15,23,42,0.95));
+      backdrop-filter: blur(20px);
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.35);
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.75);
+      position: sticky;
+      top: 0.75rem;
+      z-index: 50;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #e5e7eb 0, #d1d5db 18%, #4f46e5 60%, #111827 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #020617;
+      box-shadow: 0 8px 25px rgba(79,70,229,0.65);
+    }
+
+    .nav-title {
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 1.05rem;
+    }
+
+    .nav-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .nav-link {
+      position: relative;
+      padding-bottom: 0.2rem;
+      cursor: pointer;
+      color: #e5e7eb;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6366f1, #a855f7);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(129, 140, 248, 0.8);
+      background: radial-gradient(circle at top left, rgba(129, 140, 248, 0.2), rgba(15, 23, 42, 0.9));
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+      box-shadow: 0 10px 30px rgba(79, 70, 229, 0.45);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 40px rgba(79, 70, 229, 0.6);
+      background: radial-gradient(circle at top left, rgba(129, 140, 248, 0.35), rgba(15, 23, 42, 0.95));
+    }
+
+    /* LAYOUT */
+    main {
+      margin-top: 2.5rem;
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 960px) {
+      main {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        align-items: center;
+      }
+    }
+
+    /* HERO */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: rgba(15,23,42,0.7);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e5e7eb;
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.8);
+    }
+
+    .hero-title {
+      margin-top: 1.25rem;
+      font-size: clamp(2.4rem, 3vw + 1.5rem, 3.3rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.08;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #6366f1, #a855f7, #f97316);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      margin-top: 0.75rem;
+      font-size: 0.98rem;
+      max-width: 34rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 0.75rem 1.4rem;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), border var(--transition-fast);
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at top left, #a855f7, #6366f1);
+      color: white;
+      box-shadow: 0 16px 35px rgba(79, 70, 229, 0.7);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 45px rgba(79, 70, 229, 0.85);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #e5e7eb;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15,23,42,0.9);
+    }
+
+    .hero-meta {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .meta-chip {
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(55,65,81,0.9);
+    }
+
+    /* HERO RIGHT (mock player + stats) */
+    .hero-right {
+      position: relative;
+    }
+
+    .glass-card {
+      position: relative;
+      border-radius: var(--radius-2xl);
+      padding: 1.5rem;
+      background: radial-gradient(circle at top left, rgba(129,140,248,0.18), rgba(15,23,42,0.96));
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .status-pill {
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: rgba(34,197,94,0.12);
+      color: #bbf7d0;
+      border: 1px solid rgba(34,197,94,0.5);
+    }
+
+    .mock-player {
+      border-radius: 16px;
+      border: 1px solid rgba(15,23,42,0.7);
+      background: radial-gradient(circle at top, #111827, #020617);
+      padding: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mock-thumb {
+      border-radius: 12px;
+      height: 180px;
+      background: radial-gradient(circle at 20% 0%, #f97316 0, #a855f7 35%, #6366f1 65%, #020617 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mock-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,23,42,0.9), rgba(15,23,42,0));
+    }
+
+    .mock-thumb-title {
+      position: absolute;
+      left: 1rem;
+      bottom: 1.15rem;
+      color: #f9fafb;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .mock-thumb-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      font-size: 0.65rem;
+      color: #e5e7eb;
+      margin-top: 0.35rem;
+    }
+
+    .mock-playbar {
+      margin-top: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .play-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: radial-gradient(circle at 30% 10%, #f9fafb, #e5e7eb);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15,23,42,0.8);
+    }
+
+    .play-btn span {
+      margin-left: 2px;
+    }
+
+    .playbar-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: #111827;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .playbar-fill {
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, #22c55e, #a855f7);
+    }
+
+    .card-footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+      font-size: 0.78rem;
+    }
+
+    .mini-stat {
+      border-radius: 14px;
+      border: 1px solid rgba(31,41,55, 0.9);
+      background: rgba(15,23,42,0.95);
+      padding: 0.65rem 0.7rem;
+    }
+
+    .mini-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .mini-value {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .mini-pill {
+      font-size: 0.65rem;
+      margin-top: 0.15rem;
+      color: #a5b4fc;
+    }
+
+    /* PRICING */
+    .section {
+      margin-top: 3.25rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 26rem;
+    }
+
+    .pricing-grid {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    @media (min-width: 960px) {
+      .pricing-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .plan-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      padding: 1.4rem;
+      background: radial-gradient(circle at top left, rgba(129,140,248,0.18), rgba(15,23,42,0.96));
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      overflow: hidden;
+    }
+
+    .plan-badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #a5b4fc;
+    }
+
+    .plan-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .plan-price {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .plan-price span {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-left: 0.25rem;
+    }
+
+    .plan-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .plan-list {
+      margin-top: 0.35rem;
+      list-style: none;
+      font-size: 0.82rem;
+      color: #e5e7eb;
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .plan-list li::before {
+      content: "✓";
+      margin-right: 0.35rem;
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+
+    .plan-cta {
+      margin-top: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .plan-cta button {
+      width: 100%;
+      border-radius: 999px;
+      border: none;
+      padding: 0.7rem 1rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: rgba(129, 140, 248, 0.08);
+      color: #e5e7eb;
+      border: 1px solid rgba(129,140,248,0.7);
+      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .plan-cta button:hover {
+      background: rgba(129,140,248,0.18);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(79,70,229,0.55);
+    }
+
+    .plan-tag {
+      font-size: 0.7rem;
+      color: #a3e635;
+    }
+
+    .popular {
+      border-color: rgba(129,140,248,1);
+      box-shadow: 0 24px 60px rgba(79,70,229,0.85);
+    }
+
+    .popular::before {
+      content: "Most Popular";
+      position: absolute;
+      top: 0.8rem;
+      right: 1rem;
+      font-size: 0.7rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(34,197,94,0.18);
+      border: 1px solid rgba(34,197,94,0.65);
+      color: #bbf7d0;
+    }
+
+    /* CONTACT / CHECKOUT */
+    .contact-card {
+      margin-top: 1.5rem;
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top, rgba(15,23,42,0.9), rgba(15,23,42,1));
+      border: 1px solid rgba(55,65,81,0.95);
+      padding: 1.4rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 800px) {
+      .contact-card {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        align-items: center;
+      }
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .contact-info strong {
+      color: #e5e7eb;
+    }
+
+    .contact-highlights {
+      margin-top: 0.75rem;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+    }
+
+    .contact-highlights span::before {
+      content: "•";
+      margin-right: 0.3rem;
+      color: #a5b4fc;
+    }
+
+    form {
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.18rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid rgba(55,65,81,0.9);
+      padding: 0.6rem 0.8rem;
+      background: rgba(15,23,42,0.95);
+      color: #e5e7eb;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    textarea {
+      border-radius: 16px;
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(129, 140, 248, 0.9);
+      box-shadow: 0 0 0 1px rgba(129,140,248,0.5);
+      background: rgba(15,23,42,1);
+    }
+
+    .form-row {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    @media (min-width: 640px) {
+      .form-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .form-submit {
+      margin-top: 0.4rem;
+    }
+
+    .form-submit button {
+      width: 100%;
+      border-radius: 999px;
+      border: none;
+      padding: 0.7rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: radial-gradient(circle at top left, #a855f7, #6366f1);
+      color: #f9fafb;
+      box-shadow: 0 18px 40px rgba(79,70,229,0.85);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .form-submit button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 24px 55px rgba(79,70,229,1);
+    }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(31,41,55,1);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+
+    /* SMALL DEVICES */
+    @media (max-width: 600px) {
+      .nav {
+        padding-inline: 0.75rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 2.15rem;
+      }
+
+      .page {
+        padding-inline: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <header class="nav">
+      <div class="nav-left">
+        <div class="nav-logo">SH</div>
+        <div>
+          <div class="nav-title">shaanott</div>
+          <div class="nav-sub">Your own OTT-style store</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-link" href="#plans">Plans</a>
+        <a class="nav-link" href="#checkout">Checkout</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <button class="nav-cta" onclick="scrollToCheckout()">Start Selling</button>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <!-- HERO LEFT -->
+      <section>
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          Launch your streaming business in minutes
+        </div>
+
+        <h1 class="hero-title">
+          Sell your <span>OTT-style plans</span><br />
+          under your own brand.
+        </h1>
+
+        <p class="hero-subtitle">
+          Upload your content, create subscription plans, and let users pay you directly.
+          This is a starter template you can fully customize for your own streaming or digital products.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollToPlans()">
+            View pricing plans →
+          </button>
+          <button class="btn-ghost" onclick="scrollToCheckout()">
+            Set up checkout
+          </button>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-chip">No coding required to edit basic text</div>
+          <div class="meta-chip">Add payment gateway (Razorpay/Stripe/etc.) later</div>
+        </div>
+      </section>
+
+      <!-- HERO RIGHT -->
+      <section class="hero-right">
+        <div class="glass-card">
+          <div class="card-header">
+            <div class="card-title">Live preview</div>
+            <div class="status-pill">Store ready</div>
+          </div>
+
+          <div class="mock-player">
+            <div class="mock-thumb">
+              <div class="mock-thumb-overlay"></div>
+              <div class="mock-thumb-title">
+                Premium Originals
+                <div class="mock-thumb-tag">
+                  <span>New • 4K • Ad-Free</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mock-playbar">
+              <button class="play-btn" type="button">
+                <span>▶</span>
+              </button>
+              <div class="playbar-track">
+                <div class="playbar-fill"></div>
+              </div>
+              <span>32:10</span>
+            </div>
+          </div>
+
+          <div class="card-footer-grid">
+            <div class="mini-stat">
+              <div class="mini-label">Active subscribers</div>
+              <div class="mini-value">1,248</div>
+              <div class="mini-pill">goal: 5,000</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-label">Monthly revenue</div>
+              <div class="mini-value">₹84,990</div>
+              <div class="mini-pill">all plans</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-label">Avg. watch time</div>
+              <div class="mini-value">3.8 hrs</div>
+              <div class="mini-pill">per user / week</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PRICING SECTION -->
+    <section id="plans" class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Choose your plans</h2>
+          <p class="section-sub">
+            These are example plans. Change names, prices and features to match what you are selling
+            (movies, shows, courses, premium content, etc.).
+          </p>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- PLAN 1 -->
+        <article class="plan-card">
+          <div class="plan-badge">Starter</div>
+          <h3 class="plan-name">Basic Access</h3>
+          <p class="plan-price">
+            ₹199<span>/ month</span>
+          </p>
+          <p class="plan-desc">
+            Great for casual viewers. Limited library, single device.
+          </p>
+          <ul class="plan-list">
+            <li>Access to selected content</li>
+            <li>Stream on 1 device</li>
+            <li>HD quality (up to 720p)</li>
+            <li>Email support</li>
+          </ul>
+          <div class="plan-cta">
+            <button type="button" onclick="openCheckout('Basic Access')">
+              Get Basic Access
+            </button>
+          </div>
+          <div class="plan-tag">Perfect for first-time users</div>
+        </article>
+
+        <!-- PLAN 2 -->
+        <article class="plan-card popular">
+          <div class="plan-badge">Growth</div>
+          <h3 class="plan-name">Standard Plan</h3>
+          <p class="plan-price">
+            ₹399<span>/ month</span>
+          </p>
+          <p class="plan-desc">
+            Most popular option with more content and higher quality.
+          </p>
+          <ul class="plan-list">
+            <li>Full content library</li>
+            <li>Stream on 2 devices</li>
+            <li>Full HD (1080p)</li>
+            <li>Download to watch offline*</li>
+          </ul>
+          <div class="plan-cta">
+            <button type="button" onclick="openCheckout('Standard Plan')">
+              Get Standard Plan
+            </button>
+          </div>
+          <div class="plan-tag">Recommended for most users</div>
+        </article>
+
+        <!-- PLAN 3 -->
+        <article class="plan-card">
+          <div class="plan-badge">Pro</div>
+          <h3 class="plan-name">Premium Ultra</h3>
+          <p class="plan-price">
+            ₹699<span>/ month</span>
+          </p>
+          <p class="plan-desc">
+            Best experience for binge-watchers and families.
+          </p>
+          <ul class="plan-list">
+            <li>All originals + exclusive content</li>
+            <li>4 devices same time</li>
+            <li>4K Ultra HD + HDR</li>
+            <li>Priority support</li>
+          </ul>
+          <div class="plan-cta">
+            <button type="button" onclick="openCheckout('Premium Ultra')">
+              Get Premium Ultra
+            </button>
+          </div>
+          <div class="plan-tag">For power users & families</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHECKOUT / CONTACT SECTION -->
+    <section id="checkout" class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Checkout / Enquiry</h2>
+          <p class="section-sub">
+            Right now this form just sends the data to your email or backend (once you connect it).
+            You can plug in Razorpay, Stripe, or any payment gateway later.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <div class="contact-info">
+            <strong>How it works:</strong> your visitor selects a plan and fills this form.
+            You receive the details and send them payment link or auto-activate their account from your admin.
+          </div>
+          <div class="contact-highlights">
+            <span>Edit the email / backend URL in the JavaScript</span>
+            <span>Add real payment gateway (Razorpay, Stripe, PayPal, etc.)</span>
+            <span>Connect this page with your database / panel for automation</span>
+          </div>
+        </div>
+
+        <form id="checkout-form">
+          <div class="form-row">
+            <div>
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" placeholder="Enter your name" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="plan">Selected Plan</label>
+              <select id="plan" name="plan" required>
+                <option value="">Choose a plan…</option>
+                <option value="Basic Access">Basic Access – ₹199 / month</option>
+                <option value="Standard Plan">Standard Plan – ₹399 / month</option>
+                <option value="Premium Ultra">Premium Ultra – ₹699 / month</option>
+              </select>
+            </div>
+            <div>
+              <label for="country">Country</label>
+              <input id="country" name="country" type="text" placeholder="India" />
+            </div>
+          </div>
+
+          <div>
+            <label for="note">Anything else?</label>
+            <textarea id="note" name="note" placeholder="e.g. preferred start date, custom offer..."></textarea>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit">Send Request</button>
+            <p class="form-note">
+              This is a demo form. Replace the JavaScript with your own integration
+              (email, Google Sheet, custom backend, or payment API).
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">FAQ</h2>
+          <p class="section-sub">
+            Edit these questions based on how your own platform works. This is just starter text.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-highlights">
+        <span><strong>What content can I sell?</strong> – Any content you own rights to: movies, web series, courses, tutorials, events, etc.</span>
+        <span><strong>Can I resell Netflix / Prime accounts?</strong> – No. You should only sell content and access that you legally own or have permission to distribute.</span>
+        <span><strong>How do I take payments?</strong> – Integrate Razorpay, Stripe, PayPal or any local payment gateway using their docs.</span>
+        <span><strong>Can I connect this to an app?</strong> – Yes. You can use the same backend / database for your mobile app and this web app.</span>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>© <span id="year"></span> shaanott. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#plans">Plans</a>
+        <a href="#checkout">Checkout</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Set current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function scrollToPlans() {
+      document.getElementById("plans").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function scrollToCheckout() {
+      document.getElementById("checkout").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openCheckout(planName) {
+      const planSelect = document.getElementById("plan");
+      if (planSelect) {
+        planSelect.value = planName;
+      }
+      scrollToCheckout();
+    }
+
+    // Handle fake form submit
+    document.getElementById("checkout-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const plan = document.getElementById("plan").value;
+
+      if (!plan) {
+        alert("Please choose a plan before submitting.");
+        return;
+      }
+
+      // For now just show a confirmation. Here is where you connect backend / payment.
+      alert(
+        "Thank you, " +
+          name +
+          "! Your request for the \"" +
+          plan +
+          "\" plan has been recorded.\n\n" +
+          "Next step: connect this form to your backend or payment gateway."
+      );
+
+      this.reset();
+    });
+  </script>
+</body>
+</html>
